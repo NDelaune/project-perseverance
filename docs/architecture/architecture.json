@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Project Perseverance | Documented architecture",
+    "subtitle": "Source snapshot 9e1c8e16 | select components for details",
+    "locale": "en",
+    "output": "architecture.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "problem",
+      "type": "frontend",
+      "label": "Business objective",
+      "sublabel": "README.md",
+      "explanation": "Documented workflow objective and visual graph authoring."
+    },
+    {
+      "id": "plan",
+      "type": "backend",
+      "label": "Planning and data",
+      "sublabel": "README.md",
+      "explanation": "Documented local AI assistance and deterministic data processing."
+    },
+    {
+      "id": "verify",
+      "type": "backend",
+      "label": "Verification",
+      "sublabel": "README.md",
+      "explanation": "Documented checks and pass/fail outcomes."
+    },
+    {
+      "id": "recover",
+      "type": "backend",
+      "label": "Recovery and review",
+      "sublabel": "README.md",
+      "explanation": "Documented retry or escalation, human approval."
+    },
+    {
+      "id": "report",
+      "type": "backend",
+      "label": "Report generator",
+      "sublabel": "README.md",
+      "explanation": "Documented executive reporting with audited metrics."
+    },
+    {
+      "id": "memory",
+      "type": "database",
+      "label": "Business memory",
+      "sublabel": "README.md",
+      "explanation": "Documented persistence and scoped retrieval."
+    }
+  ],
+  "connections": [
+    {
+      "id": "edge0",
+      "from": "problem",
+      "to": "plan",
+      "label": "Design graph"
+    },
+    {
+      "id": "edge1",
+      "from": "plan",
+      "to": "verify",
+      "label": "Check evidence"
+    },
+    {
+      "id": "edge2",
+      "from": "verify",
+      "to": "recover",
+      "label": "Fail"
+    },
+    {
+      "id": "edge3",
+      "from": "verify",
+      "to": "report",
+      "label": "Pass"
+    },
+    {
+      "id": "edge4",
+      "from": "recover",
+      "to": "report",
+      "label": "Recovered"
+    },
+    {
+      "id": "edge5",
+      "from": "report",
+      "to": "memory",
+      "label": "Record knowledge"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope and limitations",
+      "items": [
+        "Design-only map from README; this repository contains no runtime implementation."
+      ]
+    }
+  ]
+}
